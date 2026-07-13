@@ -1,0 +1,24 @@
+{
+  "name": "gamelibrary",
+  "version": "1.0.0",
+  "description": "\"# project-thomasasnong\"",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm ci & concurrently \"cd Client & npm start\" \"cd Server & npm start\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UCLL-FEG-Leuven/project-thomasasnong.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/UCLL-FEG-Leuven/project-thomasasnong/issues"
+  },
+  "homepage": "https://github.com/UCLL-FEG-Leuven/project-thomasasnong#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
