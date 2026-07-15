@@ -15,11 +15,17 @@ app.use("/", express.static(join(__dirname, "public", "browser")));
 app.use(cors());
 app.use(express.json());
 
+const allowedStatuses = ["Wishlist", "Gekocht", "Bezig", "Uitgespeeld"];
+
+const allowedGenres = ["Action", "Adventure", "RPG", "Simulation", "Strategy", "Sports", "Puzzle", "Horror"];
+
 const games = [
     new Game(1, "TestGame1", "Action", "Uitgespeeld", 9),
     new Game(2, "TestGame2", "Adventure", "Bezig", 8),
     new Game(3, "TestGame3", "RPG", "Wishlist")
 ];
+
+let nextGameId = 4;
 
 app.get("/api/games", function (req, res) {
     res.json(games);
@@ -36,6 +42,38 @@ app.get("/api/games/:id", function (req, res) {
     res.json(game);
 });
 
+app.post("/api/games", function (req, res) {
+    const title = req.body.title;
+    const genre = req.body.genre;
+    const status = req.body.status;
+    const score = req.body.score;
+
+    if (title === undefined || title.trim() === "") {
+        return res.status(400).json({ message: "Titel is verplicht" });
+    }
+
+    if (!allowedGenres.includes(genre)) {
+        return res.status(400).json({ message: "Ongeldig genre" });
+    }
+
+    if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({ message: "Ongeldige status" });
+    }
+
+    let finalScore = undefined;
+
+    if (status !== "Wishlist" && (score === undefined || score < 0 || scoer > 10)) {
+        return res.status(400).json({ message: "Score moet tussen 0 en 10 liggen" });
+    }
+
+    const newGame = new Game(nextGameId, title, genre, status, score);
+    nextGameId++;
+
+    games.push(newGame);
+
+    res.status(201).json(newGame);
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
-})
+});
