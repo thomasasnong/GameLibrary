@@ -74,6 +74,48 @@ app.post("/api/games", function (req, res) {
     res.status(201).json(newGame);
 });
 
+app.put("/api/games/:id", function (req, res) {
+    const id = Number(req.params.id);
+    const game = games.find(g => g.id === id);
+
+    if (game === undefined) {
+        return res.status(404).json({ message: "Game niet gevonden" });
+    }
+
+    const title = req.body.title;
+    const genre = req.body.genre;
+    const status = req.body.status;
+    const score = req.body.score;
+
+    if (title === undefined || title.trim() === "") {
+        return res.status(400).json({ message: "Titel is verplicht" });
+    }
+
+    if (!allowedGenres.includes(genre)) {
+        return res.status(400).json({ message: "Ongeldig genre" });
+    }
+
+    if (!allowedStatuses.includes(status)) {
+        return res.status(400).json({ message: "Ongeldige status" });
+    }
+
+    if (status !== "Wishlist" && (score === undefined || score < 0 || score > 10)) {
+        return res.status(400).json({ message: "Score moet tussen 0 en 10 liggen" });
+    }
+
+    game.title = title;
+    game.genre = genre;
+    game.status = status;
+
+    if (status !== "Wishlist") {
+        game.score = score;
+    } else {
+        game.score = undefined;
+    }
+
+    res.json(game);
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
 });
