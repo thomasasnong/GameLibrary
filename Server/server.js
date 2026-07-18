@@ -116,6 +116,20 @@ app.put("/api/games/:id", function (req, res) {
     res.json(game);
 });
 
+app.delete("/api/games/:id" , function (req, res) {
+    const id = Number(req.params.id);
+    const game = games.find(g => g.id === id);
+
+    if (game === undefined) {
+        return res.status(404).json({ message: "Game niet gevonden" });
+    }
+
+    const index = games.indexOf(game);
+    games.splice(index, 1);
+
+    res.status(204).end();
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
 });
