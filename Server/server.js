@@ -5,6 +5,7 @@ import { join } from "path";
 import __dirname from "./__dirname.js";
 
 import { Game } from "./game.js";
+import { PlaySession } from "./play-session.js";
 
 const app = express();
 
@@ -26,6 +27,12 @@ const games = [
 ];
 
 let nextGameId = 4;
+
+const playSessions = [
+    new PlaySession(1, 1, "2026-07-19", 120),
+    new PlaySession(2, 1, "2026-07-20", 90),
+    new PlaySession(3, 2, "2026-07-21", 60)
+];
 
 app.get("/api/games", function (req, res) {
     res.json(games);
@@ -60,9 +67,7 @@ app.post("/api/games", function (req, res) {
         return res.status(400).json({ message: "Ongeldige status" });
     }
 
-    let finalScore = undefined;
-
-    if (status !== "Wishlist" && (score === undefined || score < 0 || scoer > 10)) {
+    if (status !== "Wishlist" && (score === undefined || score < 0 || score > 10)) {
         return res.status(400).json({ message: "Score moet tussen 0 en 10 liggen" });
     }
 
@@ -128,6 +133,19 @@ app.delete("/api/games/:id" , function (req, res) {
     games.splice(index, 1);
 
     res.status(204).end();
+});
+
+app.get("/api/games/:id/sessions", function (req, res) {
+    const gameId = Number(req.params.id);
+    const game = games.find(g => g.id === gameId);
+
+    if (game === undefined) {
+        return res.status(404).json({ message: "Game niet gevonden" });
+    }
+
+    const sessionsForGame = playSessions.filter(s => s.gameId === gameId);
+
+    res.json(sessionsForGame);
 });
 
 app.listen(port, () => {
