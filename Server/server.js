@@ -34,6 +34,8 @@ const playSessions = [
     new PlaySession(3, 2, "2026-07-21", 60)
 ];
 
+let nextPlaySessionId = 4;
+
 app.get("/api/games", function (req, res) {
     res.json(games);
 });
@@ -146,6 +148,38 @@ app.get("/api/games/:id/sessions", function (req, res) {
     const sessionsForGame = playSessions.filter(s => s.gameId === gameId);
 
     res.json(sessionsForGame);
+});
+
+app.post("/api/games/:id/sessions", function (req, res) {
+    const gameId = Number(req.params.id);
+    const game = games.find(g => g.id === gameId);
+
+    if (game === undefined) {
+        return res.status(404).json({ message: "Game niet gevonden" });
+    }
+
+    if (game.status === "Wishlist") {
+        return res.status(400).json({ message: "Voor een wishlist-game kunnen geen speelsessies toegevoegd worden" });
+    }
+
+    const playedOn = req.body.playedOn;
+    const minutesPlayed = req.body.minutesPlayed;
+
+    if (playedOn === undefined || playedOn.trim() === "") {
+        return res.status(400).json({ message: "Datum is verplicht" });
+    }
+
+    if (minutesPlayed === undefined || minutesPlayed <= 0) {
+        return res.status(400).json({ message: "Het aantal gespeelde minuten moet groter zijn dan 0" });
+    }
+
+    const newPlaySession = new PlaySession(nextPlaySessionId, gameId, playedOn, minutesPlayed);
+
+    nextPlaySessionId++;
+
+    playSessions.push(newPlaySession);
+
+    res.status(201).json(newPlaySession);
 });
 
 app.listen(port, () => {
