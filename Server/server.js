@@ -182,6 +182,41 @@ app.post("/api/games/:id/sessions", function (req, res) {
     res.status(201).json(newPlaySession);
 });
 
+app.put("/api/sessions/:id", function (req, res) {
+    const id = Number(req.params.id);
+    const playSession = playSessions.find(s => s.id === id);
+
+    if (playSession === undefined) {
+        return res.status(404).json({ message: "Speelsessie niet gevonden" });
+    }
+
+    const game = games.find(g => g.id === playSession.gameId);
+
+    if (game === undefined) {
+        return res.status(404).json({ message: "Game niet gevonden" });
+    }
+
+    if (game.status === "Wishlist") {
+        return res.status(400).json({ message: "Speelsessies van een wishlist-game kunen niet gewijzigd worden" });
+    }
+
+    const playedOn = req.body.playedOn;
+    const minutesPlayed = req.body.minutesPlayed;
+
+    if (playedOn === undefined || playedOn.trim() === "") {
+        return res.status(400).json({ message: "Datum is verplicht" });
+    }
+
+    if (minutesPlayed === undefined || minutesPlayed <= 0) {
+        return res.status(400).json({ message: "Het aantal gespeelde minuten moet groter zijn dan 0" });
+    }
+
+    playSession.playedOn = playedOn;
+    playSession.minutesPlayed = minutesPlayed;
+
+    res.json(playSession);
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
 });
