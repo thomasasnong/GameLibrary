@@ -217,6 +217,20 @@ app.put("/api/sessions/:id", function (req, res) {
     res.json(playSession);
 });
 
+app.delete("/api/sessions/:id", function (req, res) {
+    const id = Number(req.params.id);
+    const playSession = playSessions.find(s => s.id === id);
+
+    if (playSession === undefined) {
+        return res.status(404).json({ message: "Speelsessie niet gevonden" });
+    }
+
+    const index = playSessions.indexOf(playSession);
+    playSessions.splice(index, 1);
+
+    res.status(204).end();
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
 });
