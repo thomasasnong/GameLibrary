@@ -1,1 +1,9 @@
-<p>game-library works!</p>
+<h2>Gamebibliotheek</h2>
+
+@if (games().length === 0) {
+    <p>Geen games gevonden</p>
+} @else {
+    @for (game of games(); track game.id) {
+        <p>{{ game.title }}</p>
+    }
+}

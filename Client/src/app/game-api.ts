@@ -1,0 +1,24 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { firstValueFrom, Observable } from 'rxjs';
+
+import { Game } from './game';
+
+@Injectable({
+    providedIn: "root"
+})
+export class GameApi {
+    private url = "http://localhost:3012/api/games";
+
+    constructor(private http: HttpClient) {
+
+    }
+
+    getGames$(): Observable<Game[]> {
+        return this.http.get<Game[]>(this.url);
+    }
+
+    getGames(): Promise<Game[]> {
+        return firstValueFrom(this.getGames$());
+    }
+}
