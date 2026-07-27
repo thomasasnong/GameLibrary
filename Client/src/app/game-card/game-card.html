@@ -1,0 +1,20 @@
+<article>
+    <h3>{{ game.title }}</h3>
+
+    <p>
+        <strong>Genre:</strong>
+        {{ game.genre }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ game.status }}
+    </p>
+
+    @if (game.score !== undefined) {
+        <p>
+            <strong>Score:</strong>
+            {{ game.score }}
+        </p>
+    }
+</article>

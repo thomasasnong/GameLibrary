@@ -2,10 +2,13 @@ import { Component, OnInit, signal } from '@angular/core';
 
 import { Game } from '../game';
 import { GameApi } from '../game-api';
+import { GameCard } from '../game-card/game-card';
 
 @Component({
   selector: 'app-game-library',
-  imports: [],
+  imports: [
+    GameCard
+  ],
   templateUrl: './game-library.html',
   styleUrl: './game-library.css',
 })
