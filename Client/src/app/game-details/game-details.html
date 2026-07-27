@@ -17,6 +17,8 @@
             {{ game().score }}
         </p>
     }
+
+    <a [routerLink]="['/games', game().id, 'edit']">Game bewerken</a>
 </section>
 
 <section>

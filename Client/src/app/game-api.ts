@@ -29,4 +29,20 @@ export class GameApi {
     getGame(id: number): Promise<Game> {
         return firstValueFrom(this.getGame$(id));
     }
+
+    addGame$(game: Game): Observable<Game> {
+        return this.http.post<Game>(this.url, game);
+    }
+
+    addGame(game: Game): Promise<Game> {
+        return firstValueFrom(this.addGame$(game));
+    }
+
+    updateGame$(game: Game): Observable<Game> {
+        return this.http.put<Game>(`${this.url}/${game.id}`, game);
+    }
+
+    updateGame(game: Game): Promise<Game> {
+        return firstValueFrom(this.updateGame$(game));
+    }
 }

@@ -1,1 +1,57 @@
-<p>game-form works!</p>
+@if (isEditMode()) {
+    <h2>Game bewerken</h2>
+} @else {
+    <h2>Game toevoegen</h2>
+}
+
+<form #gameForm="ngForm" (ngSubmit)="saveGame()">
+    <div>
+        <label for="title">Titel</label>
+        <input id="title" name="title" type="text" required [(ngModel)]="title" #titleInput="ngModel">
+
+        @if (titleInput.invalid && titleInput.touched) {
+            <p>Titel is verplicht.</p>
+        }
+    </div>
+
+    <div>
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre" required [(ngModel)]="genre">
+            @for (genreOption of genres; track genreOption) {
+                <option [ngValue]="genreOption">{{ genreOption }}</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label for="status">Status</label>
+        <select id="status" name="status" required [(ngModel)]="status">
+            @for (statusOption of statuses; track statusOption) {
+                <option [ngValue]="statusOption">{{ statusOption }}</option>
+            }
+        </select>
+    </div>
+
+    @if (status() !== "Wishlist") {
+        <div>
+            <label for="score">Score</label>
+            <input id="score" name="score" type="number" min="0" max="10" [(ngModel)]="score" #scoreInput="ngModel">
+
+            @if (scoreInput.invalid && scoreInput.touched) {
+                <p>De score moet tussen 0 en 10 liggen.</p>
+            }
+        </div>
+    }
+
+    <div>
+        <button type="button" (click)="cancel()">Annuleren</button>
+    
+        <button type="submit" [disabled]="gameForm.invalid">
+            @if (isEditMode()) {
+            Opslaan
+            } @else {
+            Toevoegen
+            }
+        </button>
+    </div>
+</form>

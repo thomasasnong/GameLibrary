@@ -1,5 +1,5 @@
 import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Game } from '../game';
 import { GameApi } from '../game-api';
@@ -12,7 +12,8 @@ import { PlaySessionForm } from '../play-session-form/play-session-form';
 @Component({
   selector: 'app-game-details',
   imports: [
-    PlaySessionForm
+    PlaySessionForm,
+    RouterLink
   ],
   templateUrl: './game-details.html',
   styleUrl: './game-details.css',
