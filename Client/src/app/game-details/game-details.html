@@ -22,7 +22,13 @@
 <section>
     <h3>Speelsessies</h3>
 
-    @if (playSessions().length === 0) {
+    @if (game().status !== "Wishlist") {
+    <button type="button" (click)="openPlaySessionDialog()">Speelsessie toevoegen</button>
+    }
+
+    @if (game().status === "Wishlist") {
+        <p>Wishlist games hebben geen speelsessies.</p>
+    } @else if (playSessions().length === 0) {
         <p>Geen speelsessies gevonden.</p>
     } @else {
         @for (playSession of playSessions(); track playSession.id) {
@@ -40,3 +46,9 @@
         }
     }
 </section>
+
+<dialog #playSessionDialog>
+    <button type="button" class="dialog-close" aria-label="Dialoogvenster sluiten" title="Sluiten" (click)="closePlaySessionDialog()">x</button>
+
+    <app-play-session-form [gameId]="game().id" (playSessionSubmitted)="addPlaySession($event)"></app-play-session-form>
+</dialog>

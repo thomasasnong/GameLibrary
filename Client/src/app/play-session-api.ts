@@ -21,4 +21,12 @@ export class PlaySessionApi {
     getPlaySessions(gameId: number): Promise<PlaySession[]> {
         return firstValueFrom(this.getPlaySessions$(gameId));
     }
+
+    addPlaySession$(gameId: number, playedOn: string, minutesPlayed: number): Observable<PlaySession> {
+        return this.http.post<PlaySession>(`${this.url}/${gameId}/sessions`, {playedOn: playedOn, minutesPlayed: minutesPlayed});
+    }
+
+    addPlaySession(gameId: number, playedOn: string, minutesPlayed: number): Promise<PlaySession> {
+        return firstValueFrom(this.addPlaySession$(gameId, playedOn, minutesPlayed));
+    }
 }

@@ -1,0 +1,25 @@
+<form #playSessionForm="ngForm" (ngSubmit)="onSubmit()">
+    <h3>Speelsessie toevoegen</h3>
+
+    <div>
+        <label for="playedOn">Datum gespeeld</label>
+        <input id="playedOn" name="playedOn" type="date" required [(ngModel)]="playedOn" #playedOnInput="ngModel">
+
+        @if (playedOnInput.invalid && playedOnInput.touched) {
+            <p>Datum is verplicht.</p>
+        }
+    </div>
+
+    <div>
+        <label for="minutesPlayed">Aantal minuten</label>
+        <input id="minutesPlayed" name="minutesPlayed" type="number" required min="1" [(ngModel)]="minutesPlayed" #minutesPlayedInput="ngModel">
+
+        @if (minutesPlayedInput.invalid && minutesPlayedInput.touched) {
+            <p>Het aantal minuten moet groter zijn dan 0.</p>
+        }
+    </div>
+
+    <div>
+        <button type="submit" [disabled]="playSessionForm.invalid">Toevoegen</button>
+    </div>
+</form>

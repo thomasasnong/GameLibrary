@@ -8,7 +8,7 @@ export class Game {
     status: GameStatus;
     score: number | undefined;
 
-    constructor(id: number, title: string, genre: GameGenre, status: GameStatus, score?: number | undefined) {
+    constructor(id: number, title: string, genre: GameGenre, status: GameStatus, score?: number) {
         this.id = id;
         this.title = title;
         this.genre = genre;
