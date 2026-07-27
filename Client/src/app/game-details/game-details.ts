@@ -1,4 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
+import { Game } from '../game';
+import { GameApi } from '../game-api';
+import { GameGenre } from '../game-genre';
+import { GameStatus } from '../game-status';
 
 @Component({
   selector: 'app-game-details',
@@ -6,4 +12,18 @@ import { Component } from '@angular/core';
   templateUrl: './game-details.html',
   styleUrl: './game-details.css',
 })
-export class GameDetails {}
+export class GameDetails implements OnInit {
+  game = signal<Game>(new Game(0, "", GameGenre.Action, GameStatus.Wishlist));
+
+  constructor(private route: ActivatedRoute, private gameApi: GameApi) {
+
+  }
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get("id"))
+
+    this.gameApi.getGame(id).then(game => {
+      this.game.set(game);
+    });
+  }
+}

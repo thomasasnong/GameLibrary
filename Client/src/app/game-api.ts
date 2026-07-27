@@ -21,4 +21,12 @@ export class GameApi {
     getGames(): Promise<Game[]> {
         return firstValueFrom(this.getGames$());
     }
+
+    getGame$(id: number): Observable<Game> {
+        return this.http.get<Game>(`${this.url}/${id}`);
+    }
+
+    getGame(id: number): Promise<Game> {
+        return firstValueFrom(this.getGame$(id));
+    }
 }
