@@ -5,6 +5,8 @@ import { Game } from '../game';
 import { GameApi } from '../game-api';
 import { GameGenre } from '../game-genre';
 import { GameStatus } from '../game-status';
+import { PlaySession } from '../play-session';
+import { PlaySessionApi } from '../play-session-api';
 
 @Component({
   selector: 'app-game-details',
@@ -14,8 +16,9 @@ import { GameStatus } from '../game-status';
 })
 export class GameDetails implements OnInit {
   game = signal<Game>(new Game(0, "", GameGenre.Action, GameStatus.Wishlist));
+  playSessions = signal<PlaySession[]>([]);
 
-  constructor(private route: ActivatedRoute, private gameApi: GameApi) {
+  constructor(private route: ActivatedRoute, private gameApi: GameApi, private playSessionApi: PlaySessionApi) {
 
   }
 
@@ -24,6 +27,10 @@ export class GameDetails implements OnInit {
 
     this.gameApi.getGame(id).then(game => {
       this.game.set(game);
+    });
+
+    this.playSessionApi.getPlaySessions(id).then(playSessions => {
+      this.playSessions.set(playSessions);
     });
   }
 }

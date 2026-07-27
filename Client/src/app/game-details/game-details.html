@@ -18,3 +18,25 @@
         </p>
     }
 </section>
+
+<section>
+    <h3>Speelsessies</h3>
+
+    @if (playSessions().length === 0) {
+        <p>Geen speelsessies gevonden.</p>
+    } @else {
+        @for (playSession of playSessions(); track playSession.id) {
+            <article>
+                <p>
+                    <strong>Datum:</strong>
+                    {{ playSession.playedOn }}
+                </p>
+
+                <p>
+                    <strong>Speeltijd:</strong>
+                    {{ playSession.minutesPlayed }} minuten
+                </p>
+            </article>
+        }
+    }
+</section>
