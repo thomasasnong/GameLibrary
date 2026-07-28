@@ -45,4 +45,12 @@ export class GameApi {
     updateGame(game: Game): Promise<Game> {
         return firstValueFrom(this.updateGame$(game));
     }
+
+    deleteGame$(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.url}/${id}`);
+    }
+
+    deleteGame(id: number): Promise<void> {
+        return firstValueFrom(this.deleteGame$(id));
+    }
 }

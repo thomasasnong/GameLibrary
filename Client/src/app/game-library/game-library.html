@@ -6,6 +6,6 @@
     <p>Geen games gevonden</p>
 } @else {
     @for (game of games(); track game.id) {
-        <app-game-card [game]="game"></app-game-card>
+        <app-game-card [game]="game" (gameDeleted)="deleteGame($event)"></app-game-card>
     }
 }

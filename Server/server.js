@@ -28,7 +28,7 @@ const games = [
 
 let nextGameId = 4;
 
-const playSessions = [
+let playSessions = [
     new PlaySession(1, 1, "2026-07-19", 120),
     new PlaySession(2, 1, "2026-07-20", 90),
     new PlaySession(3, 2, "2026-07-21", 60)
@@ -133,6 +133,8 @@ app.delete("/api/games/:id" , function (req, res) {
 
     const index = games.indexOf(game);
     games.splice(index, 1);
+
+    playSessions = playSessions.filter(playSession => playSession.gameId !== id);
 
     res.status(204).end();
 });

@@ -26,4 +26,16 @@ export class GameLibrary implements OnInit {
       this.games.set(games);
     });
   }
+
+  deleteGame(id: number): void {
+    const confirmed = confirm("Ben je zeker dat je deze game wilt verwijderen?");
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.gameApi.deleteGame(id).then(() => {
+      this.games.update(games => games.filter(game => game.id !== id));
+    });
+  }
 }

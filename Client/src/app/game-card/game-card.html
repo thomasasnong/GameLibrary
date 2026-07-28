@@ -17,6 +17,9 @@
             {{ game.score }}
         </p>
     }
-
-    <a [routerLink]="['/games', game.id]">Details</a>
+    
+    <div>
+        <a [routerLink]="['/games', game.id]">Details</a>
+        <button type="button" (click)="deleteGame()">Verwijderen</button>
+    </div>
 </article>

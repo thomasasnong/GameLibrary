@@ -26,20 +26,20 @@ export class GameForm implements OnInit {
 
   genres: GameGenre[] = [
     GameGenre.Action,
-      GameGenre.Adventure,
-      GameGenre.RPG,
-      GameGenre.Simulation,
-      GameGenre.Strategy,
-      GameGenre.Sports,
-      GameGenre.Puzzle,
-      GameGenre.Horror
+    GameGenre.Adventure,
+    GameGenre.RPG,
+    GameGenre.Simulation,
+    GameGenre.Strategy,
+    GameGenre.Sports,
+    GameGenre.Puzzle,
+    GameGenre.Horror
   ];
 
   statuses: GameStatus[] = [
-        GameStatus.Wishlist,
-        GameStatus.Gekocht,
-        GameStatus.Bezig,
-        GameStatus.Uitgespeeld
+    GameStatus.Wishlist,
+    GameStatus.Gekocht,
+    GameStatus.Bezig,
+    GameStatus.Uitgespeeld
   ];
 
   constructor(private route: ActivatedRoute, private router: Router, private gameApi: GameApi) {
