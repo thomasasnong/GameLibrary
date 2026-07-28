@@ -235,6 +235,36 @@ app.delete("/api/sessions/:id", function (req, res) {
     res.status(204).end();
 });
 
+app.get("/api/stats/summary", function (req, res) {
+    const totalGames = games.length;
+
+    const totalMinutesPlayed = playSessions.reduce((total, playSession) => total + playSession.minutesPlayed, 0);
+
+    const gamesWithScore = games.filter(game => game.score !== undefined);
+
+    let averageScore = 0;
+
+    if (gamesWithScore.length > 0) {
+        const totalScore = gamesWithScore.reduce((total, game) => total + game.score, 0);
+
+        averageScore = Math.round((totalScore / gamesWithScore.length) * 10) / 10;
+    }
+
+    let mostPlayedGameTitle;
+    let mostPlayedGameMinutes = 0;
+
+    games.forEach(game => {
+        const gameMinutes = playSessions.filter(playSession => playSession.gameId === game.id).reduce((total, playSession) => total + playSession.minutesPlayed, 0);
+
+        if (gameMinutes > mostPlayedGameMinutes) {
+            mostPlayedGameTitle = game.title;
+            mostPlayedGameMinutes = gameMinutes;
+        }
+    });
+
+    res.json({totalGames, totalMinutesPlayed, averageScore, mostPlayedGameTitle, mostPlayedGameMinutes});
+});
+
 app.listen(port, () => {
     console.log(`Node-Express server listening on port ${port}`);
 });

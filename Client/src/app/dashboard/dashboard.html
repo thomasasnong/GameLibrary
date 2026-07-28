@@ -1,1 +1,29 @@
-<p>dashboard works!</p>
+<h1>Dashboard</h1>
+
+<section>
+    <article>
+        <h2>Totaal aantal games</h2>
+        <p>{{ summary().totalGames }}</p>
+    </article>
+
+    <article>
+        <h2>Totale speeltijd</h2>
+        <p>{{ summary().totalMinutesPlayed | playtime }}</p>
+    </article>
+
+    <article>
+        <h2>Gemiddelde score</h2>
+        <p>{{ summary().averageScore }}/10</p>
+    </article>
+
+    <article>
+        <h2>Meest gespeelde game</h2>
+
+        @if (summary().mostPlayedGameTitle !== undefined) {
+            <p>{{ summary().mostPlayedGameTitle }}</p>
+            <p>{{ summary().mostPlayedGameMinutes | playtime }}</p>
+        } @else {
+            <p>Nog geen speeltijd geregistreerd.</p>
+        }
+    </article>
+</section>
