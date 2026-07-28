@@ -23,6 +23,7 @@ export class GameForm implements OnInit {
   score = signal<number | undefined>(undefined);
 
   isEditMode = signal(false);
+  originalStatus: GameStatus = GameStatus.Wishlist;
 
   genres: GameGenre[] = [
     GameGenre.Action,
@@ -60,11 +61,21 @@ export class GameForm implements OnInit {
         this.genre.set(game.genre);
         this.status.set(game.status);
         this.score.set(game.score);
+
+        this.originalStatus = game.status;
       });
     }
   }
 
   saveGame(): void {
+    if (this.isEditMode() && this.originalStatus !== GameStatus.Wishlist && this.status() === GameStatus.Wishlist) {
+      const confirmed = confirm("Wanneer je een game naar Wishlist wijzigt, worden alle bijhorende speelsessies verwijderd. Ben je zeker?");
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
     const scoreValue = this.score();
 
     const score = this.status() === GameStatus.Wishlist || scoreValue == null ? undefined : scoreValue;

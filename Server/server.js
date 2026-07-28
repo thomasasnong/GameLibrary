@@ -118,6 +118,8 @@ app.put("/api/games/:id", function (req, res) {
         game.score = score;
     } else {
         game.score = undefined;
+
+        playSessions = playSessions.filter(playSession => playSession.gameId !== id);
     }
 
     res.json(game);
