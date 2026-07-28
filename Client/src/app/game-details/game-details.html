@@ -2,6 +2,15 @@
     <h2>{{ game().title }}</h2>
 
     <p>
+        <strong>Totale speeltijd:</strong>
+        @if (totalMinutesPlayed() > 0) {
+        {{ totalMinutesPlayed() |playtime }}
+        } @else {
+        Niet gespeeld
+        }
+    </p>
+
+    <p>
         <strong>Genre:</strong>
         {{ game().genre }}
     </p>
@@ -37,7 +46,7 @@
             <article>
                 <p>
                     <strong>Datum:</strong>
-                    {{ playSession.playedOn }}
+                    {{ playSession.playedOn | date:"dd/MM/yyyy" }}
                 </p>
 
                 <p>

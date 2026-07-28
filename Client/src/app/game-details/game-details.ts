@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, signal, ElementRef, ViewChild, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Game } from '../game';
@@ -8,12 +8,16 @@ import { GameStatus } from '../game-status';
 import { PlaySession } from '../play-session';
 import { PlaySessionApi } from '../play-session-api';
 import { PlaySessionForm } from '../play-session-form/play-session-form';
+import { DatePipe } from '@angular/common';
+import { PlaytimePipe } from '../playtime-pipe';
 
 @Component({
   selector: 'app-game-details',
   imports: [
     PlaySessionForm,
-    RouterLink
+    RouterLink,
+    DatePipe,
+    PlaytimePipe
   ],
   templateUrl: './game-details.html',
   styleUrl: './game-details.css',
@@ -21,6 +25,10 @@ import { PlaySessionForm } from '../play-session-form/play-session-form';
 export class GameDetails implements OnInit {
   game = signal<Game>(new Game(0, "", GameGenre.Action, GameStatus.Wishlist));
   playSessions = signal<PlaySession[]>([]);
+
+  totalMinutesPlayed = computed(() => {
+    return this.playSessions().reduce((total, playSession) => total + playSession.minutesPlayed, 0);
+  });
 
   @ViewChild("playSessionDialog")
   playSessionDialog: ElementRef<HTMLDialogElement> | undefined;

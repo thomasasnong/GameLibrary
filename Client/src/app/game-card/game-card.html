@@ -2,22 +2,14 @@
     <h3>{{ game.title }}</h3>
 
     <p>
-        <strong>Genre:</strong>
-        {{ game.genre }}
+        <strong>Totale speeltijd:</strong>
+        @if (totalMinutesPlayed() > 0) {
+            {{ totalMinutesPlayed() | playtime }}
+        } @else {
+            Niet gespeeld
+        }
     </p>
 
-    <p>
-        <strong>Status:</strong>
-        {{ game.status }}
-    </p>
-
-    @if (game.score !== undefined) {
-        <p>
-            <strong>Score:</strong>
-            {{ game.score }}
-        </p>
-    }
-    
     <div>
         <a [routerLink]="['/games', game.id]">Details</a>
         <button type="button" (click)="deleteGame()">Verwijderen</button>
