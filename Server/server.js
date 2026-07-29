@@ -20,6 +20,8 @@ const allowedStatuses = ["Wishlist", "Gekocht", "Bezig", "Uitgespeeld"];
 
 const allowedGenres = ["Action", "Adventure", "RPG", "Simulation", "Strategy", "Sports", "Puzzle", "Horror"];
 
+const allowedScores = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
 const games = [
     new Game(1, "TestGame1", "Action", "Uitgespeeld", 9),
     new Game(2, "TestGame2", "Adventure", "Bezig", 8),
@@ -69,11 +71,16 @@ app.post("/api/games", function (req, res) {
         return res.status(400).json({ message: "Ongeldige status" });
     }
 
-    if (status !== "Wishlist" && (score === undefined || score < 0 || score > 10)) {
-        return res.status(400).json({ message: "Score moet tussen 0 en 10 liggen" });
+    if (score !== undefined && !allowedScores.includes(score)) {
+        return res.status(400).json({ message: "Ongeldige score" });
     }
 
     const newGame = new Game(nextGameId, title, genre, status, score);
+
+    if (status === "Wishlist") {
+        newGame.score = undefined;
+    }
+
     nextGameId++;
 
     games.push(newGame);
@@ -106,8 +113,8 @@ app.put("/api/games/:id", function (req, res) {
         return res.status(400).json({ message: "Ongeldige status" });
     }
 
-    if (status !== "Wishlist" && (score === undefined || score < 0 || score > 10)) {
-        return res.status(400).json({ message: "Score moet tussen 0 en 10 liggen" });
+    if (score !== undefined && !allowedScores.includes(score)) {
+        return res.status(400).json({ message: "Ongeldige score" });
     }
 
     game.title = title;
@@ -262,7 +269,33 @@ app.get("/api/stats/summary", function (req, res) {
         }
     });
 
-    res.json({totalGames, totalMinutesPlayed, averageScore, mostPlayedGameTitle, mostPlayedGameMinutes});
+    const gamesPerStatus = {};
+
+    allowedStatuses.forEach(status => {
+        gamesPerStatus[status] = games.filter(game => game.status === status).length;
+    });
+
+    const minutesPerGenre = {};
+
+    allowedGenres.forEach(genre => {
+        minutesPerGenre[genre] = 0;
+    });
+
+    playSessions.forEach(playSession => {
+        const game = games.find(game => game.id === playSession.gameId);
+
+        if (game !== undefined) {
+            minutesPerGenre[game.genre] += playSession.minutesPlayed;
+        }
+    });
+
+    const gamesPerScore = {};
+
+    for (let score = 10; score >= 1; score--) {
+        gamesPerScore[score] = games.filter(game => game.score === score).length;
+    }
+
+    res.json({totalGames, totalMinutesPlayed, averageScore, mostPlayedGameTitle, mostPlayedGameMinutes, gamesPerStatus, minutesPerGenre, gamesPerScore});
 });
 
 app.listen(port, () => {

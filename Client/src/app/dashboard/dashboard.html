@@ -13,7 +13,12 @@
 
     <article>
         <h2>Gemiddelde score</h2>
-        <p>{{ summary().averageScore }}/10</p>
+
+        @if (summary().averageScore > 0) {
+            <p>{{ summary().averageScore }}/10</p>
+        } @else {
+            <p>-</p>
+        }
     </article>
 
     <article>

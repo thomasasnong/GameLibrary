@@ -20,12 +20,14 @@
         {{ game().status }}
     </p>
 
-    @if (game().score !== undefined) {
-        <p>
-            <strong>Score:</strong>
+    <p>
+        <strong>Score:</strong>
+        @if (game().score !== undefined) {
             {{ game().score }}
-        </p>
-    }
+        } @else {
+            -
+        }
+    </p>
 
     <a [routerLink]="['/games', game().id, 'edit']">Game bewerken</a>
 </section>

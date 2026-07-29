@@ -43,6 +43,19 @@ export class GameForm implements OnInit {
     GameStatus.Uitgespeeld
   ];
 
+  scores: number[] =[
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ];
+
   constructor(private route: ActivatedRoute, private router: Router, private gameApi: GameApi) {
 
   }
@@ -76,11 +89,9 @@ export class GameForm implements OnInit {
       }
     }
 
-    const scoreValue = this.score();
+    const selectedScore = this.status() === GameStatus.Wishlist ? undefined : this.score();
 
-    const score = this.status() === GameStatus.Wishlist || scoreValue == null ? undefined : scoreValue;
-
-    const game = new Game(this.id(), this.title(), this.genre(), this.status(), score);
+    const game = new Game(this.id(), this.title(), this.genre(), this.status(), selectedScore);
 
     if (this.isEditMode()) {
       this.gameApi.updateGame(game).then(updatedGame => {

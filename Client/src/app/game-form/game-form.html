@@ -35,11 +35,17 @@
     @if (status() !== "Wishlist") {
         <div>
             <label for="score">Score</label>
-            <input id="score" name="score" type="number" min="0" max="10" [(ngModel)]="score" #scoreInput="ngModel">
+            <select id="score" name="score" [ngModel]="score()" (ngModelChange)="score.set($event)">
+                <option [ngValue]="undefined">
+                    -
+                </option>
 
-            @if (scoreInput.invalid && scoreInput.touched) {
-                <p>De score moet tussen 0 en 10 liggen.</p>
-            }
+                @for (scoreOption of scores; track scoreOption) {
+                    <option [ngValue]="score">
+                        {{ scoreOption }}/10
+                    </option>
+                }
+            </select>
         </div>
     }
 
