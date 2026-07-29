@@ -55,6 +55,8 @@
                     <strong>Speeltijd:</strong>
                     {{ playSession.minutesPlayed }} minuten
                 </p>
+
+                <button type="button" (click)="deletePlaySession(playSession.id)">Verwijderen</button>
             </article>
         }
     }

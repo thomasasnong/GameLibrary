@@ -66,4 +66,16 @@ export class GameDetails implements OnInit {
       this.closePlaySessionDialog();
     });
   }
+
+  deletePlaySession(id: number): void {
+    const confirmed = confirm("Ben je zeker dat je deze speelsessie wilt verwijderen?");
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.playSessionApi.deletePlaySession(id).then(() => {
+      this.playSessions.update(playSessions => playSessions.filter(playSession => playSession.id !== id));
+    });
+  }
 }

@@ -10,6 +10,8 @@ import { PlaySession } from './play-session';
 export class PlaySessionApi {
     private url = "http://localhost:3012/api/games";
 
+    private sessionUrl = "http://localhost:3012/api/sessions";
+
     constructor(private http: HttpClient) {
 
     }
@@ -28,5 +30,13 @@ export class PlaySessionApi {
 
     addPlaySession(gameId: number, playedOn: string, minutesPlayed: number): Promise<PlaySession> {
         return firstValueFrom(this.addPlaySession$(gameId, playedOn, minutesPlayed));
+    }
+
+    deletePlaySession$(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.sessionUrl}/${id}`);
+    }
+
+    deletePlaySession(id: number): Promise<void> {
+        return firstValueFrom(this.deletePlaySession$(id));
     }
 }
