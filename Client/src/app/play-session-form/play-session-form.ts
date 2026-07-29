@@ -13,16 +13,13 @@ import { PlaySession } from '../play-session';
 })
 export class PlaySessionForm {
   @Input()
-  gameId: number = 0;
+  playSession: PlaySession = new PlaySession(0, 0, '', 30);
 
   @Output()
   playSessionSubmitted: EventEmitter<PlaySession> = new EventEmitter<PlaySession>();
 
-  playedOn: string = "";
-  minutesPlayed: number = 30;
-
   onSubmit(): void {
-    const playSession = new PlaySession(0, this.gameId, this.playedOn, this.minutesPlayed);
+    const playSession = new PlaySession(this.playSession.id, this.playSession.gameId, this.playSession.playedOn, this.playSession.minutesPlayed);
 
     this.playSessionSubmitted.emit(playSession);
   }

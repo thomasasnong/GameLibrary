@@ -32,6 +32,14 @@ export class PlaySessionApi {
         return firstValueFrom(this.addPlaySession$(gameId, playedOn, minutesPlayed));
     }
 
+    updatePlaySession$(playSession: PlaySession): Observable<PlaySession> {
+        return this.http.put<PlaySession>(`${this.sessionUrl}/${playSession.id}`, {playedOn: playSession.playedOn, minutesPlayed: playSession.minutesPlayed});
+    }
+
+    updatePlaySession(playSession: PlaySession): Promise<PlaySession> {
+        return firstValueFrom(this.updatePlaySession$(playSession));
+    }
+
     deletePlaySession$(id: number): Observable<void> {
         return this.http.delete<void>(`${this.sessionUrl}/${id}`);
     }

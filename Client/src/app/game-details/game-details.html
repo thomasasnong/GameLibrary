@@ -36,7 +36,7 @@
     <h3>Speelsessies</h3>
 
     @if (game().status !== "Wishlist") {
-    <button type="button" (click)="openPlaySessionDialog()">Speelsessie toevoegen</button>
+    <button type="button" (click)="openAddPlaySessionDialog()">Speelsessie toevoegen</button>
     }
 
     @if (game().status === "Wishlist") {
@@ -56,6 +56,7 @@
                     {{ playSession.minutesPlayed }} minuten
                 </p>
 
+                <button type="button" (click)="openEditPlaySessionDialog(playSession)">Bewerken</button>
                 <button type="button" (click)="deletePlaySession(playSession.id)">Verwijderen</button>
             </article>
         }
@@ -65,5 +66,5 @@
 <dialog #playSessionDialog>
     <button type="button" class="dialog-close" aria-label="Dialoogvenster sluiten" title="Sluiten" (click)="closePlaySessionDialog()">x</button>
 
-    <app-play-session-form [gameId]="game().id" (playSessionSubmitted)="addPlaySession($event)"></app-play-session-form>
+    <app-play-session-form [playSession]="playSessionFormValue()" (playSessionSubmitted)="savePlaySession($event)"></app-play-session-form>
 </dialog>

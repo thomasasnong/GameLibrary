@@ -25,6 +25,7 @@ import { PlaytimePipe } from '../playtime-pipe';
 export class GameDetails implements OnInit {
   game = signal<Game>(new Game(0, "", GameGenre.Action, GameStatus.Wishlist));
   playSessions = signal<PlaySession[]>([]);
+  playSessionFormValue = signal<PlaySession>(new PlaySession(0, 0, '', 30));
 
   totalMinutesPlayed = computed(() => {
     return this.playSessions().reduce((total, playSession) => total + playSession.minutesPlayed, 0);
@@ -49,7 +50,15 @@ export class GameDetails implements OnInit {
     });
   }
 
-  openPlaySessionDialog(): void {
+  openAddPlaySessionDialog(): void {
+    this.playSessionFormValue.set(new PlaySession(0, this.game().id, '', 30));
+
+    this.playSessionDialog?.nativeElement.showModal();
+  }
+
+  openEditPlaySessionDialog(playSession: PlaySession): void {
+    this.playSessionFormValue.set(new PlaySession(playSession.id, playSession.gameId, playSession.playedOn, playSession.minutesPlayed));
+
     this.playSessionDialog?.nativeElement.showModal();
   }
 
@@ -57,14 +66,28 @@ export class GameDetails implements OnInit {
     this.playSessionDialog?.nativeElement.close();
   }
 
-  addPlaySession(playSession: PlaySession): void {
-    this.playSessionApi.addPlaySession(playSession.gameId, playSession.playedOn, playSession.minutesPlayed).then(addedPlaySession => {
-      this.playSessions.update(playSessions => [
+  savePlaySession(playSession: PlaySession): void {
+    if (playSession.id === 0) {
+      this.playSessionApi.addPlaySession(playSession.gameId, playSession.playedOn, playSession.minutesPlayed).then(addedPlaySession => {
+        this.playSessions.update(playSessions => [
         ...playSessions, addedPlaySession
-    ]);
+        ]);
 
-      this.closePlaySessionDialog();
-    });
+        this.closePlaySessionDialog();
+      });
+    } else {
+      this.playSessionApi.updatePlaySession(playSession).then(updatedPlaySession => {
+        this.playSessions.update(playSessions => playSessions.map(currentPlaySession => {
+          if (currentPlaySession.id === updatedPlaySession.id) {
+            return updatedPlaySession;
+          }
+
+          return currentPlaySession;
+        }));
+
+        this.closePlaySessionDialog();
+      });
+    }
   }
 
   deletePlaySession(id: number): void {
