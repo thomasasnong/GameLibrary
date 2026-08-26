@@ -1,0 +1,29 @@
+:host {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+h2,
+:host > a,
+:host > p {
+    grid-column: 1 / -1;
+}
+
+:host > a {
+    justify-self: start;
+    background-color: #66c0f4;
+    color: #1b2838;
+    border-radius: 5px;
+    padding: 0.7rem 1rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+:host > a:hover {
+    background-color: #549dcf;
+}
+
+app-game-card {
+    display: block;
+}

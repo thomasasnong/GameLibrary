@@ -1,9 +1,12 @@
 import { Component, AfterViewInit, ViewChild, ElementRef, signal } from '@angular/core';
-
 import Chart from 'chart.js/auto';
 
 import { StatsSummary } from '../stats-summary';
 import { StatsApi } from '../stats-api';
+
+Chart.defaults.color = '#c7d5e0';
+Chart.defaults.borderColor = 'rgba(199, 213, 224, 0.2)';
+
 
 @Component({
   selector: 'app-statistics',
@@ -21,7 +24,7 @@ export class Statistics implements AfterViewInit {
   @ViewChild('scoreChart')
   scoreChartCanvas: ElementRef<HTMLCanvasElement> | undefined;
 
-  summary = signal<StatsSummary>(new StatsSummary(0, 0, 0, undefined, 0, {}));
+  summary = signal<StatsSummary>(new StatsSummary(0, 0, 0, undefined, 0));
 
   constructor(private statsApi: StatsApi) {
 
@@ -39,7 +42,7 @@ export class Statistics implements AfterViewInit {
       return;
     }
 
-    const statusName = Object.keys(this.summary().gamesPerStatus);
+    const statusNames = Object.keys(this.summary().gamesPerStatus);
 
     const gameCounts = Object.values(this.summary().gamesPerStatus);
 
@@ -47,11 +50,19 @@ export class Statistics implements AfterViewInit {
       {
         type: 'pie',
         data: {
-          labels: statusName,
+          labels: statusNames,
           datasets: [
             {
               label: 'Aantal games',
-              data: gameCounts
+              data: gameCounts,
+              backgroundColor: [
+                '#9b7ede',
+                '#4fb3bf',
+                '#e5a94d',
+                '#5ca86b'
+              ],
+              borderColor: '#1c1e26',
+              borderWidth: 2
             }
           ]
         }
@@ -82,7 +93,10 @@ export class Statistics implements AfterViewInit {
           datasets: [
             {
               label: 'Aantal gespeelde uren',
-              data: hours
+              data: hours,
+              backgroundColor: '#66c0f4',
+              borderColor: '#549dcf',
+              borderWidth: 1
             }
           ]
         },
@@ -121,7 +135,10 @@ export class Statistics implements AfterViewInit {
           datasets: [
             {
               label: 'Aantal games',
-              data: gameCounts
+              data: gameCounts,
+              backgroundColor: '#66c0f4',
+              borderColor: '#549dcf',
+              borderWidth: 1
             }
           ]
         },

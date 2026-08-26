@@ -1,0 +1,52 @@
+:host {
+    display: block;
+    width: min(100%, 35rem);
+    margin: 0 auto;
+}
+
+form {
+    max-width: 100%;
+    background-color: #2a2f3a;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #66c0f4;
+}
+
+h2 {
+    text-align: center;
+}
+
+form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    color: white;
+    font-weight: bold;
+}
+
+form p {
+    color: #ff8a8a;
+    margin: 0;
+}
+
+form button {
+    margin-right: 0.75rem;
+}
+
+@media (max-width: 40em) {
+    form {
+        padding: 1rem;
+    }
+
+    form button {
+        display: block;
+        width: 100%;
+        margin: 0 0 0.75rem;
+        text-align: center;
+    }
+}

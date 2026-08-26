@@ -35,13 +35,13 @@
     @if (status() !== "Wishlist") {
         <div>
             <label for="score">Score</label>
-            <select id="score" name="score" [ngModel]="score()" (ngModelChange)="score.set($event)">
+            <select id="score" name="score" [ngModel]="score">
                 <option [ngValue]="undefined">
                     -
                 </option>
 
                 @for (scoreOption of scores; track scoreOption) {
-                    <option [ngValue]="score">
+                    <option [ngValue]="scoreOption">
                         {{ scoreOption }}/10
                     </option>
                 }

@@ -1,4 +1,4 @@
-<h1>Dashboard</h1>
+<h2>Dashboard</h2>
 
 <section>
     <article>
@@ -25,8 +25,7 @@
         <h2>Meest gespeelde game</h2>
 
         @if (summary().mostPlayedGameTitle !== undefined) {
-            <p>{{ summary().mostPlayedGameTitle }}</p>
-            <p>{{ summary().mostPlayedGameMinutes | playtime }}</p>
+            <p>{{ summary().mostPlayedGameTitle }} - {{ summary().mostPlayedGameMinutes | playtime }}</p>
         } @else {
             <p>Nog geen speeltijd geregistreerd.</p>
         }

@@ -23,20 +23,55 @@ const allowedGenres = ["Action", "Adventure", "RPG", "Simulation", "Strategy", "
 const allowedScores = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 const games = [
-    new Game(1, "TestGame1", "Action", "Uitgespeeld", 9),
-    new Game(2, "TestGame2", "Adventure", "Bezig", 8),
-    new Game(3, "TestGame3", "RPG", "Wishlist")
+    new Game(1, "Hades", "Action", "Bezig", 7),
+    new Game(2, "Hollow Knight", "Action", "Wishlist"),
+    new Game(3, "Firewatch", "Adventure", "Uitgespeeld", 7),
+    new Game(4, "Life is Strange", "Adventure", "Gekocht", 8),
+    new Game(5, "Elden Ring", "RPG", "Uitgespeeld", 9),
+    new Game(6, "Baldur's Gate 3", "RPG", "Bezig", 10),
+    new Game(7, "Cities Skylines", "Simulation", "Gekocht"),
+    new Game(8, "The Sims 4", "Simulation", "Bezig", 6),
+    new Game(9, "Civilization VI", "Strategy", "Uitgespeeld", 6),
+    new Game(10, "XCOM 2", "Strategy", "Gekocht", 5),
+    new Game(11, "Rocket League", "Sports", "Bezig", 4),
+    new Game(12, "Football Manager", "Sports", "Gekocht", 3),
+    new Game(13, "Portal 2", "Puzzle", "Uitgespeeld", 9),
+    new Game(14, "The Witness", "Puzzle", "Wishlist"),
+    new Game(15, "Resident Evil 4", "Horror", "Uitgespeeld", 8),
+    new Game(16, "SOMA", "Horror", "Bezig", 6)
 ];
 
-let nextGameId = 4;
+let nextGameId = 17;
 
 let playSessions = [
-    new PlaySession(1, 1, "2026-07-19", 120),
-    new PlaySession(2, 1, "2026-07-20", 90),
-    new PlaySession(3, 2, "2026-07-21", 60)
+    new PlaySession(1, 1, "2026-07-01", 45),
+    new PlaySession(2, 1, "2026-07-02", 75),
+    new PlaySession(3, 1, "2026-07-03", 120),
+    new PlaySession(4, 3, "2026-07-04", 90),
+    new PlaySession(5, 4, "2026-07-05", 60),
+    new PlaySession(6, 4, "2026-07-06", 80),
+    new PlaySession(7, 5, "2026-07-07", 180),
+    new PlaySession(8, 5, "2026-07-08", 240),
+    new PlaySession(9, 5, "2026-07-09", 300),
+    new PlaySession(10, 6, "2026-07-10", 200),
+    new PlaySession(11, 6, "2026-07-11", 220),
+    new PlaySession(12, 7, "2026-07-12", 30),
+    new PlaySession(13, 7, "2026-07-13", 150),
+    new PlaySession(14, 8, "2026-07-14", 50),
+    new PlaySession(15, 8, "2026-07-15", 70),
+    new PlaySession(16, 9, "2026-07-16", 120),
+    new PlaySession(17, 9, "2026-07-17", 180),
+    new PlaySession(18, 10, "2026-07-18", 90),
+    new PlaySession(19, 11, "2026-07-19", 20),
+    new PlaySession(20, 11, "2026-07-20", 40),
+    new PlaySession(21, 12, "2026-07-21", 120),
+    new PlaySession(22, 13, "2026-07-22", 110),
+    new PlaySession(23, 15, "2026-07-23", 130),
+    new PlaySession(24, 15, "2026-07-24", 160),
+    new PlaySession(25, 16, "2026-07-25", 100)
 ];
 
-let nextPlaySessionId = 4;
+let nextPlaySessionId = 26;
 
 app.get("/api/games", function (req, res) {
     res.json(games);
@@ -208,7 +243,7 @@ app.put("/api/sessions/:id", function (req, res) {
     }
 
     if (game.status === "Wishlist") {
-        return res.status(400).json({ message: "Speelsessies van een wishlist-game kunen niet gewijzigd worden" });
+        return res.status(400).json({ message: "Speelsessies van een wishlist-game kunnen niet gewijzigd worden" });
     }
 
     const playedOn = req.body.playedOn;

@@ -1,0 +1,35 @@
+:host {
+    display: block;
+}
+
+section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+article {
+    background-color: #2a2f3a;
+    border-left: 4px solid #66c0f4;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+article h2 {
+    color: #c7d5e0;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+article p {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+@media (max-width: 40em) {
+    section {
+        grid-template-columns: 1fr;
+    }
+}
