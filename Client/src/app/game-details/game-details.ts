@@ -57,6 +57,7 @@ export class GameDetails implements OnInit {
   }
 
   openEditPlaySessionDialog(playSession: PlaySession): void {
+    // Werk met een kopie zodat wijzigingen pas zichtbaar worden na opslaan.
     this.playSessionFormValue.set(new PlaySession(playSession.id, playSession.gameId, playSession.playedOn, playSession.minutesPlayed));
 
     this.playSessionDialog?.nativeElement.showModal();

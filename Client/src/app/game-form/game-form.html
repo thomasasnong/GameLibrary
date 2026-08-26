@@ -35,7 +35,7 @@
     @if (status() !== "Wishlist") {
         <div>
             <label for="score">Score</label>
-            <select id="score" name="score" [ngModel]="score">
+            <select id="score" name="score" [(ngModel)]="score">
                 <option [ngValue]="undefined">
                     -
                 </option>

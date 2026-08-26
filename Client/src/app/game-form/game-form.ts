@@ -23,6 +23,7 @@ export class GameForm implements OnInit {
   score = signal<number | undefined>(undefined);
 
   isEditMode = signal(false);
+  // De oorspronkelijke status wordt bijgehouden om enkel bij een wijziging naar Wishlist om bevestiging te vragen.
   originalStatus: GameStatus = GameStatus.Wishlist;
 
   genres: GameGenre[] = [
@@ -89,6 +90,7 @@ export class GameForm implements OnInit {
       }
     }
 
+    // Wishlist-games mogen geen score hebben.
     const selectedScore = this.status() === GameStatus.Wishlist ? undefined : this.score();
 
     const game = new Game(this.id(), this.title(), this.genre(), this.status(), selectedScore);

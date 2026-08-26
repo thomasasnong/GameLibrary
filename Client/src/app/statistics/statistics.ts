@@ -31,6 +31,7 @@ export class Statistics implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    // ChartJS heeft de canvas-elementen nodig voordat de grafieken gemaakt kunnen worden.
     this.statsApi.getSummary().then(summary => {
       this.summary.set(summary);
       this.createCharts();
@@ -42,6 +43,7 @@ export class Statistics implements AfterViewInit {
       return;
     }
 
+    // ChartJS verwacht aparte arrays voor de labels en de bijhorende waarden.
     const statusNames = Object.keys(this.summary().gamesPerStatus);
 
     const gameCounts = Object.values(this.summary().gamesPerStatus);
@@ -75,6 +77,7 @@ export class Statistics implements AfterViewInit {
       return;
     }
 
+    // Het object wordt omgezet naar chartdata, lege genres worden verwijderd en er wordt gesorteerd van meeste naar minste speeltijd.
     const genreData = Object.keys(this.summary().minutesPerGenre).map(genre => {
       return {genre: genre, minutes: this.summary().minutesPerGenre[genre]};
     }).filter(genre => genre.minutes > 0).sort((firstGenre, secondGenre) => secondGenre.minutes - firstGenre.minutes);

@@ -161,6 +161,7 @@ app.put("/api/games/:id", function (req, res) {
     } else {
         game.score = undefined;
 
+        // Wishlist-games mogen geen speelsessies hebben.
         playSessions = playSessions.filter(playSession => playSession.gameId !== id);
     }
 
@@ -295,6 +296,7 @@ app.get("/api/stats/summary", function (req, res) {
     let mostPlayedGameTitle;
     let mostPlayedGameMinutes = 0;
 
+    // Totale speeltijd per game wordt vergeleken om meest gespeelde game te bepalen.
     games.forEach(game => {
         const gameMinutes = playSessions.filter(playSession => playSession.gameId === game.id).reduce((total, playSession) => total + playSession.minutesPlayed, 0);
 

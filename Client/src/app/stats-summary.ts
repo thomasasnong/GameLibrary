@@ -4,8 +4,11 @@ export class StatsSummary {
     averageScore: number;
     mostPlayedGameTitle: string | undefined;
     mostPlayedGameMinutes: number;
+    // Key = statusnaam, value = aantal games met die status.
     gamesPerStatus: {[status: string]: number};
+    // Key = genrenaam, value = totaal aantal gespeelde minuten.
     minutesPerGenre: {[genre: string]: number};
+    // Key = score, value = aantal games met die score.
     gamesPerScore: {[score: string]: number};
 
     constructor(totalGames: number, totalMinutesPlayed: number, averageScore: number, mostPlayedGameTitle: string | undefined, mostPlayedGameMinutes: number, gamesPerStatus: { [status: string]: number } = {}, minutesPerGenre: {[genre: string]: number} = {}, gamesPerScore: {[score: string]: number} = {}) {
